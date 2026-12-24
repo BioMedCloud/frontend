@@ -1,0 +1,15 @@
+export default {
+  login: '登录',
+  register: '注册',
+  'forgot-password': '忘记密码？',
+  'reset-password': '修改密码',
+  logout: '退出登录',
+  task: '任务',
+  visualization: '定位结果可视化',
+  file: '文件',
+  config: '配置',
+  account: '账户',
+  'account.basic-settings': '基本设置',
+  'account.security-settings': '安全设置',
+  users: '用户管理',
+};

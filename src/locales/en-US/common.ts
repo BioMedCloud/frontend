@@ -1,0 +1,35 @@
+export default {
+  email: {
+    name: 'Email',
+    required: 'Please enter email!',
+    invalid: 'Please enter a valid email address!',
+  },
+  createdAt: 'Created at',
+  updatedAt: 'Updated at',
+  ok: 'OK',
+  reset: 'Reset',
+  create: 'New',
+  creating: 'Creating',
+  'creating.success': 'Created successfully',
+  'creating.failed': 'Creation failed, please try again',
+  delete: 'Delete',
+  deleting: 'Deleting',
+  'deleting.success': 'Deleted successfully',
+  'deleting.failed': 'Deletion failed, please try again',
+  edit: 'Edit',
+  editing: 'Saving edits',
+  'editing.success': 'Edits saved',
+  'editing.failed': 'Saving failed, please try again',
+  options: 'Options',
+  all: 'All {items}',
+  change: 'Change',
+  fields: {
+    description: {
+      name: 'Description',
+    },
+    type: {
+      name: 'Algorithm type',
+      placeholder: 'Please select a type',
+    },
+  },
+};

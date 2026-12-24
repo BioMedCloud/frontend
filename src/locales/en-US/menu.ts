@@ -1,0 +1,15 @@
+export default {
+  login: 'Login',
+  register: 'Register',
+  'forgot-password': 'Forgot your password?',
+  'reset-password': 'Change your password',
+  logout: 'Logout',
+  task: 'Tasks',
+  visualization: 'Localization viewer',
+  file: 'Files',
+  config: 'Configurations',
+  account: 'Account',
+  'account.basic-settings': 'Basic Settings',
+  'account.security-settings': 'Security Settings',
+  users: 'Users',
+};

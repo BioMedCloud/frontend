@@ -1,0 +1,35 @@
+export default {
+  email: {
+    name: '邮箱',
+    required: '请输入邮箱！',
+    invalid: '请输入有效的邮箱地址！',
+  },
+  createdAt: '创建时间',
+  updatedAt: '更新时间',
+  ok: '确定',
+  reset: '重置',
+  create: '新建',
+  creating: '正在创建',
+  'creating.success': '创建成功',
+  'creating.failed': '创建失败，请重试',
+  delete: '删除',
+  deleting: '正在删除',
+  'deleting.success': '删除成功',
+  'deleting.failed': '删除失败，请重试',
+  edit: '修改',
+  editing: '正在修改',
+  'editing.success': '修改成功',
+  'editing.failed': '修改失败，请重试',
+  options: '操作',
+  all: '所有{items}',
+  change: '修改',
+  fields: {
+    description: {
+      name: '描述',
+    },
+    type: {
+      name: '算法类型',
+      placeholder: '请选择一个类型',
+    },
+  },
+};

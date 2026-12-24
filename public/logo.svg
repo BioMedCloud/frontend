@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BioMedCloud">
+  <!-- A cloud with a cell in it, whose membrane is drawn as localized points. -->
+  <g fill="#0d9488">
+    <rect x="24" y="252" width="464" height="176" rx="88"/>
+    <circle cx="292" cy="236" r="152"/>
+    <circle cx="136" cy="278" r="88"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="286" cy="180" r="15"/>
+    <circle cx="334" cy="187" r="15"/>
+    <circle cx="372" cy="223" r="15"/>
+    <circle cx="377" cy="275" r="15"/>
+    <circle cx="350" cy="318" r="15"/>
+    <circle cx="309" cy="340" r="15"/>
+    <circle cx="262" cy="344" r="15"/>
+    <circle cx="216" cy="323" r="15"/>
+    <circle cx="192" cy="275" r="15"/>
+    <circle cx="205" cy="225" r="15"/>
+    <circle cx="242" cy="193" r="15"/>
+  </g>
+  <ellipse cx="292" cy="266" rx="42" ry="37" fill="#fcd34d"/>
+</svg>

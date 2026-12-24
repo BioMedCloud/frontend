@@ -1,0 +1,1943 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BioMedCloud",
+    "summary": "☁️ Cloud Computing Platform for Biomedical Image Analysis",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/auth/token": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Login",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": { "$ref": "#/components/schemas/Body_login_api_auth_token_post" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Token" } }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/oauth/token": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Exchange Oauth Ticket",
+        "description": "Complete a Google or GitHub login: exchange the single-use ticket in the cookie for an access token.",
+        "operationId": "exchange_oauth_ticket",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Token" } }
+            }
+          },
+          "401": { "description": "Invalid or expired login ticket" }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Logout",
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SuccessResponse" } }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/api/auth/email-verification": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Send Email Verification",
+        "operationId": "send_email_verification",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "type": "string", "format": "email", "title": "Email" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SuccessResponse" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Forgot Password",
+        "operationId": "forgot_password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "type": "string", "format": "email", "title": "Email" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SuccessResponse" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Reset Password",
+        "operationId": "reset_password",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ResetPasswordFields" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SuccessResponse" } }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "post": {
+        "tags": ["users"],
+        "summary": "Register",
+        "operationId": "register",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/RegisFields" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SuccessResponse" } }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["users"],
+        "summary": "Get Users",
+        "operationId": "get_users",
+        "security": [{ "OAuth2PasswordBearer": ["users"] }],
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/Role" },
+              "default": [],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "", "title": "Name" }
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "", "title": "Email" }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 1, "title": "Current" }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 10, "title": "Page Size" }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|(created_at|updated_at):(ascend|descend)",
+              "default": "",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginationList_UserFull_" }
+              }
+            }
+          },
+          "204": { "description": "No Users" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "tags": ["users"],
+        "summary": "Me",
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/UserInfo" } }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/api/users/me/password": {
+      "put": {
+        "tags": ["users"],
+        "summary": "Change Password",
+        "operationId": "change_password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChangePasswordFields" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SuccessResponse" } }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/api/configs": {
+      "post": {
+        "tags": ["configs"],
+        "summary": "Create Config",
+        "operationId": "create_config",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ConfigFields" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ConfigItem" } }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["configs"],
+        "summary": "Get Configs",
+        "operationId": "get_configs",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/AlgorithmType" },
+              "default": [],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "", "title": "Name" }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 1, "title": "Current" }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 10, "title": "Page Size" }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|(created_at|updated_at):(ascend|descend)",
+              "default": "",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginationList_ConfigItem_" }
+              }
+            }
+          },
+          "204": { "description": "No Configs" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["configs"],
+        "summary": "Delete Configs",
+        "operationId": "delete_configs",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "array", "items": { "type": "string" }, "title": "Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configs/all": {
+      "get": {
+        "tags": ["configs"],
+        "summary": "Get Admin Configs",
+        "operationId": "get_admin_configs",
+        "security": [{ "OAuth2PasswordBearer": ["users"] }],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/AlgorithmType" },
+              "default": [],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "", "title": "Name" }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 1, "title": "Current" }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 10, "title": "Page Size" }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|(created_at|updated_at):(ascend|descend)",
+              "default": "",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginationList_ConfigItemWithOwnerInfo_" }
+              }
+            }
+          },
+          "204": { "description": "No Configs" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configs/{id}": {
+      "put": {
+        "tags": ["configs"],
+        "summary": "Update Config",
+        "operationId": "update_config",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ConfigFields" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ConfigItem" } }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["configs"],
+        "summary": "Delete Config",
+        "operationId": "delete_config",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/files": {
+      "post": {
+        "tags": ["files"],
+        "summary": "Create File",
+        "operationId": "create_file",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/FileInputFields" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/FileItem" } }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["files"],
+        "summary": "Get Files",
+        "operationId": "get_files",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "", "title": "Name" }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 1, "title": "Current" }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 10, "title": "Page Size" }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|(created_at):(ascend|descend)",
+              "default": "",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginationList_FileItem_" }
+              }
+            }
+          },
+          "204": { "description": "No Files" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["files"],
+        "summary": "Delete Files",
+        "operationId": "delete_files",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "array", "items": { "type": "string" }, "title": "Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/files/{id}": {
+      "put": {
+        "tags": ["files"],
+        "summary": "Update File",
+        "operationId": "update_file",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/FileUpdateFields" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/FileItem" } }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["files"],
+        "summary": "Delete File",
+        "operationId": "delete_file",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks": {
+      "post": {
+        "tags": ["tasks"],
+        "summary": "Create Task",
+        "operationId": "create_task",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/TaskFields" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TaskItem" } }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["tasks"],
+        "summary": "Get Tasks",
+        "operationId": "get_tasks",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/components/schemas/AlgorithmType" },
+              "default": [],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "", "title": "Name" }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 1, "title": "Current" }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 10, "title": "Page Size" }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|(created_at):(ascend|descend)",
+              "default": "",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginationList_TaskItem_" }
+              }
+            }
+          },
+          "204": { "description": "No Configs" },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{id}": {
+      "put": {
+        "tags": ["tasks"],
+        "summary": "Perform Task Action",
+        "operationId": "perform_task_action",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Id" }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": true,
+            "schema": { "$ref": "#/components/schemas/TaskAction" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SuccessResponse" } }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{id}/output/{file_path}": {
+      "get": {
+        "tags": ["tasks"],
+        "summary": "Get Task Output File",
+        "operationId": "get_task_output_file",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Id" }
+          },
+          {
+            "name": "file_path",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "File Path" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TaskOutputFile" } }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BusinessExceptionContent" }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlgorithmType": {
+        "type": "string",
+        "enum": ["mock", "two_d_gaussian", "inspr_biplane"],
+        "title": "AlgorithmType"
+      },
+      "Body_login_api_auth_token_post": {
+        "properties": {
+          "grant_type": {
+            "anyOf": [{ "type": "string", "pattern": "^password$" }, { "type": "null" }],
+            "title": "Grant Type"
+          },
+          "username": { "type": "string", "title": "Username" },
+          "password": { "type": "string", "format": "password", "title": "Password" },
+          "scope": { "type": "string", "title": "Scope", "default": "" },
+          "client_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Client Id"
+          },
+          "client_secret": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "format": "password",
+            "title": "Client Secret"
+          }
+        },
+        "type": "object",
+        "required": ["username", "password"],
+        "title": "Body_login_api_auth_token_post"
+      },
+      "BusinessExceptionContent": {
+        "properties": {
+          "id": { "$ref": "#/components/schemas/ErrorMessageId" },
+          "showType": { "$ref": "#/components/schemas/ErrorShowType" }
+        },
+        "type": "object",
+        "required": ["id", "showType"],
+        "title": "BusinessExceptionContent"
+      },
+      "ChangePasswordFields": {
+        "properties": {
+          "old_password": { "type": "string", "title": "Old Password" },
+          "new_password": {
+            "type": "string",
+            "pattern": "^(?![A-z0-9]+$)(?=.[^%&',;=?$\"])(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,20}$",
+            "title": "New Password"
+          }
+        },
+        "type": "object",
+        "required": ["old_password", "new_password"],
+        "title": "ChangePasswordFields"
+      },
+      "ConfigFields": {
+        "properties": {
+          "name": { "type": "string", "maxLength": 255, "title": "Name" },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          },
+          "content": {
+            "oneOf": [
+              { "$ref": "#/components/schemas/MockConfigContent" },
+              { "$ref": "#/components/schemas/TwoDGaussianConfigContent" },
+              { "$ref": "#/components/schemas/InsprBiplaneConfigContent" }
+            ],
+            "title": "Content",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "mock": "#/components/schemas/MockConfigContent",
+                "two_d_gaussian": "#/components/schemas/TwoDGaussianConfigContent",
+                "inspr_biplane": "#/components/schemas/InsprBiplaneConfigContent"
+              }
+            }
+          }
+        },
+        "type": "object",
+        "required": ["name", "content"],
+        "title": "ConfigFields"
+      },
+      "ConfigItem": {
+        "properties": {
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" },
+          "updated_at": { "type": "string", "format": "date-time", "title": "Updated At" },
+          "name": { "type": "string", "maxLength": 255, "title": "Name" },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          },
+          "content": {
+            "oneOf": [
+              { "$ref": "#/components/schemas/MockConfigContent" },
+              { "$ref": "#/components/schemas/TwoDGaussianConfigContent" },
+              { "$ref": "#/components/schemas/InsprBiplaneConfigContent" }
+            ],
+            "title": "Content",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "mock": "#/components/schemas/MockConfigContent",
+                "two_d_gaussian": "#/components/schemas/TwoDGaussianConfigContent",
+                "inspr_biplane": "#/components/schemas/InsprBiplaneConfigContent"
+              }
+            }
+          },
+          "id": { "type": "string", "title": "Id" },
+          "type": { "$ref": "#/components/schemas/AlgorithmType" }
+        },
+        "type": "object",
+        "required": ["created_at", "updated_at", "name", "content", "id", "type"],
+        "title": "ConfigItem"
+      },
+      "ConfigItemWithOwnerInfo": {
+        "properties": {
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" },
+          "updated_at": { "type": "string", "format": "date-time", "title": "Updated At" },
+          "name": { "type": "string", "maxLength": 255, "title": "Name" },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          },
+          "content": {
+            "oneOf": [
+              { "$ref": "#/components/schemas/MockConfigContent" },
+              { "$ref": "#/components/schemas/TwoDGaussianConfigContent" },
+              { "$ref": "#/components/schemas/InsprBiplaneConfigContent" }
+            ],
+            "title": "Content",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "mock": "#/components/schemas/MockConfigContent",
+                "two_d_gaussian": "#/components/schemas/TwoDGaussianConfigContent",
+                "inspr_biplane": "#/components/schemas/InsprBiplaneConfigContent"
+              }
+            }
+          },
+          "id": { "type": "string", "title": "Id" },
+          "type": { "$ref": "#/components/schemas/AlgorithmType" },
+          "owner_id": { "type": "string", "title": "Owner Id" },
+          "owner_name": { "type": "string", "title": "Owner Name" }
+        },
+        "type": "object",
+        "required": [
+          "created_at",
+          "updated_at",
+          "name",
+          "content",
+          "id",
+          "type",
+          "owner_id",
+          "owner_name"
+        ],
+        "title": "ConfigItemWithOwnerInfo"
+      },
+      "Drive": {
+        "type": "string",
+        "enum": ["GOOGLE_DRIVE", "ONEDRIVE", "SHAREPOINT", "DROPBOX", "S3"],
+        "title": "Drive"
+      },
+      "ErrorMessageId": {
+        "type": "string",
+        "enum": [
+          "login_incorrect_credentials",
+          "not_own_config",
+          "not_own_file",
+          "not_own_task",
+          "incorrect_password",
+          "invalid_token",
+          "not_enough_permissions",
+          "expired_verification_code",
+          "invalid_verification_code",
+          "email_already_registered",
+          "invalid_file_url",
+          "file_not_found",
+          "config_task_incompatible",
+          "invalid_task_type",
+          "task_already_started",
+          "task_not_started"
+        ],
+        "title": "ErrorMessageId"
+      },
+      "ErrorShowType": {
+        "type": "string",
+        "enum": ["silent", "warn", "error", "notification", "redirect"],
+        "title": "ErrorShowType"
+      },
+      "FileInputFields": {
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2083,
+            "minLength": 1,
+            "format": "uri",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": ["url"],
+        "title": "FileInputFields"
+      },
+      "FileItem": {
+        "properties": {
+          "name": { "type": "string", "maxLength": 255, "title": "Name" },
+          "drive": { "$ref": "#/components/schemas/Drive" },
+          "size": { "type": "integer", "title": "Size" },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2083,
+            "minLength": 1,
+            "format": "uri",
+            "title": "Url"
+          },
+          "id": { "type": "string", "title": "Id" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" },
+          "official_tags": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Official Tags"
+          }
+        },
+        "type": "object",
+        "required": ["name", "drive", "size", "url", "id", "created_at"],
+        "title": "FileItem"
+      },
+      "FileUpdateFields": {
+        "properties": {
+          "name": { "type": "string", "maxLength": 255, "title": "Name" },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": ["name"],
+        "title": "FileUpdateFields"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": { "$ref": "#/components/schemas/ValidationError" },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InsprBiplaneConfigContent": {
+        "properties": {
+          "type": { "type": "string", "const": "inspr_biplane", "title": "Type" },
+          "pixel_size": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.01,
+            "title": "Pixel Size"
+          },
+          "biplane_distance": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": -2.0,
+            "title": "Biplane Distance"
+          },
+          "gain": {
+            "anyOf": [{ "type": "number", "maximum": 100.0, "minimum": 0.0 }, { "type": "null" }],
+            "title": "Gain"
+          },
+          "offset": {
+            "anyOf": [{ "type": "number", "maximum": 10000.0, "minimum": 0.0 }, { "type": "null" }],
+            "title": "Offset"
+          },
+          "numerical_aperture": {
+            "type": "number",
+            "maximum": 1.6,
+            "minimum": 0.5,
+            "title": "Numerical Aperture",
+            "default": 1.35
+          },
+          "emission_wavelength": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.3,
+            "title": "Emission Wavelength",
+            "default": 0.635
+          },
+          "refractive_index": {
+            "type": "number",
+            "maximum": 1.6,
+            "minimum": 1.0,
+            "title": "Refractive Index",
+            "default": 1.406
+          },
+          "n_med": {
+            "type": "number",
+            "maximum": 1.6,
+            "minimum": 1.0,
+            "title": "N Med",
+            "default": 1.352
+          },
+          "false_positive_rate": {
+            "type": "number",
+            "maximum": 0.01,
+            "minimum": 1e-12,
+            "title": "False Positive Rate",
+            "default": 1e-9
+          },
+          "subregion_size": {
+            "type": "integer",
+            "maximum": 41.0,
+            "minimum": 5.0,
+            "title": "Subregion Size",
+            "default": 11
+          },
+          "subregion_size_model_generation": {
+            "type": "integer",
+            "maximum": 64.0,
+            "minimum": 11.0,
+            "title": "Subregion Size Model Generation",
+            "default": 32
+          },
+          "min_pixels": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Min Pixels",
+            "default": 5
+          },
+          "max_pixels": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Max Pixels",
+            "default": 15
+          },
+          "min_distance": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Min Distance",
+            "default": 8
+          },
+          "batch_size": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 100.0,
+            "title": "Batch Size",
+            "default": 2000
+          },
+          "amplify_factor": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Amplify Factor",
+            "default": 10
+          },
+          "super_resolution_image_rendering_sigma": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 0.1,
+            "title": "Super Resolution Image Rendering Sigma",
+            "default": 2.0
+          },
+          "contrast_stretching_percentile": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 50.0,
+            "title": "Contrast Stretching Percentile",
+            "default": 99
+          }
+        },
+        "type": "object",
+        "required": ["type", "pixel_size", "biplane_distance"],
+        "title": "InsprBiplaneConfigContent"
+      },
+      "MockConfigContent": {
+        "properties": {
+          "type": { "type": "string", "const": "mock", "title": "Type" },
+          "some_param": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Some Param"
+          },
+          "some_other_param": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Some Other Param",
+            "default": 0.5
+          },
+          "yet_another_param": {
+            "anyOf": [{ "type": "number", "maximum": 5.0, "minimum": -5.0 }, { "type": "null" }],
+            "title": "Yet Another Param"
+          }
+        },
+        "type": "object",
+        "required": ["type", "some_param"],
+        "title": "MockConfigContent"
+      },
+      "PaginationList_ConfigItemWithOwnerInfo_": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/ConfigItemWithOwnerInfo" },
+            "type": "array",
+            "title": "Data"
+          },
+          "total": { "type": "integer", "minimum": 0.0, "title": "Total" }
+        },
+        "type": "object",
+        "required": ["data", "total"],
+        "title": "PaginationList[ConfigItemWithOwnerInfo]"
+      },
+      "PaginationList_ConfigItem_": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/ConfigItem" },
+            "type": "array",
+            "title": "Data"
+          },
+          "total": { "type": "integer", "minimum": 0.0, "title": "Total" }
+        },
+        "type": "object",
+        "required": ["data", "total"],
+        "title": "PaginationList[ConfigItem]"
+      },
+      "PaginationList_FileItem_": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/FileItem" },
+            "type": "array",
+            "title": "Data"
+          },
+          "total": { "type": "integer", "minimum": 0.0, "title": "Total" }
+        },
+        "type": "object",
+        "required": ["data", "total"],
+        "title": "PaginationList[FileItem]"
+      },
+      "PaginationList_TaskItem_": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/TaskItem" },
+            "type": "array",
+            "title": "Data"
+          },
+          "total": { "type": "integer", "minimum": 0.0, "title": "Total" }
+        },
+        "type": "object",
+        "required": ["data", "total"],
+        "title": "PaginationList[TaskItem]"
+      },
+      "PaginationList_UserFull_": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/UserFull" },
+            "type": "array",
+            "title": "Data"
+          },
+          "total": { "type": "integer", "minimum": 0.0, "title": "Total" }
+        },
+        "type": "object",
+        "required": ["data", "total"],
+        "title": "PaginationList[UserFull]"
+      },
+      "RegisFields": {
+        "properties": {
+          "password": {
+            "type": "string",
+            "pattern": "^(?![A-z0-9]+$)(?=.[^%&',;=?$\"])(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,20}$",
+            "title": "Password"
+          },
+          "name": { "type": "string", "pattern": "^[一-龥a-zA-Z0-9]+$", "title": "Name" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "verification_code": { "type": "string", "title": "Verification Code" }
+        },
+        "type": "object",
+        "required": ["password", "name", "email", "verification_code"],
+        "title": "RegisFields"
+      },
+      "ResetPasswordFields": {
+        "properties": {
+          "password": {
+            "type": "string",
+            "pattern": "^(?![A-z0-9]+$)(?=.[^%&',;=?$\"])(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,20}$",
+            "title": "Password"
+          },
+          "token": { "type": "string", "title": "Token" }
+        },
+        "type": "object",
+        "required": ["password", "token"],
+        "title": "ResetPasswordFields"
+      },
+      "Role": { "type": "string", "enum": ["USER", "ADMIN"], "title": "Role" },
+      "SuccessResponse": {
+        "properties": { "message": { "type": "string", "title": "Message" } },
+        "type": "object",
+        "required": ["message"],
+        "title": "SuccessResponse",
+        "description": "Simple success response"
+      },
+      "TaskAction": { "type": "string", "enum": ["start", "terminate"], "title": "TaskAction" },
+      "TaskFields": {
+        "properties": {
+          "name": { "type": "string", "maxLength": 255, "title": "Name" },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          },
+          "type": { "$ref": "#/components/schemas/AlgorithmType" },
+          "config_id": { "type": "string", "title": "Config Id" },
+          "input_file_id": { "type": "string", "title": "Input File Id" }
+        },
+        "type": "object",
+        "required": ["name", "type", "config_id", "input_file_id"],
+        "title": "TaskFields"
+      },
+      "TaskItem": {
+        "properties": {
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" },
+          "updated_at": { "type": "string", "format": "date-time", "title": "Updated At" },
+          "name": { "type": "string", "maxLength": 255, "title": "Name" },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Description",
+            "default": ""
+          },
+          "type": { "$ref": "#/components/schemas/AlgorithmType" },
+          "config_id": { "type": "string", "title": "Config Id" },
+          "input_file_id": { "type": "string", "title": "Input File Id" },
+          "id": { "type": "string", "title": "Id" },
+          "state": { "$ref": "#/components/schemas/TaskState" },
+          "progress": {
+            "anyOf": [{ "type": "integer", "maximum": 100.0, "minimum": 0.0 }, { "type": "null" }],
+            "title": "Progress"
+          }
+        },
+        "type": "object",
+        "required": [
+          "created_at",
+          "updated_at",
+          "name",
+          "type",
+          "config_id",
+          "input_file_id",
+          "id",
+          "state"
+        ],
+        "title": "TaskItem"
+      },
+      "TaskOutputFile": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2083,
+            "minLength": 1,
+            "format": "uri",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": ["url"],
+        "title": "TaskOutputFile"
+      },
+      "TaskState": {
+        "type": "string",
+        "enum": [
+          "CREATED",
+          "SUBMITTED",
+          "PENDING",
+          "RUNNABLE",
+          "STARTING",
+          "RUNNING",
+          "SUCCEEDED",
+          "FAILED"
+        ],
+        "title": "TaskState"
+      },
+      "Token": {
+        "properties": {
+          "access_token": { "type": "string", "title": "Access Token" },
+          "token_type": { "type": "string", "title": "Token Type" }
+        },
+        "type": "object",
+        "required": ["access_token", "token_type"],
+        "title": "Token"
+      },
+      "TwoDGaussianConfigContent": {
+        "properties": {
+          "type": { "type": "string", "const": "two_d_gaussian", "title": "Type" },
+          "pixel_size": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.05,
+            "title": "Pixel Size"
+          },
+          "psf_sigma": { "type": "number", "maximum": 5.0, "minimum": 0.1, "title": "Psf Sigma" },
+          "subregion_size": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": 2.0,
+            "title": "Subregion Size",
+            "default": 3
+          },
+          "intensity_threshold": {
+            "type": "number",
+            "maximum": 40.0,
+            "minimum": 3.0,
+            "title": "Intensity Threshold",
+            "default": 3
+          },
+          "distance_threshold": {
+            "type": "number",
+            "maximum": 40.0,
+            "minimum": 3.0,
+            "title": "Distance Threshold",
+            "default": 3
+          },
+          "amplify_factor": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Amplify Factor",
+            "default": 10
+          },
+          "super_resolution_image_rendering_sigma": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.1,
+            "title": "Super Resolution Image Rendering Sigma",
+            "default": 0.3
+          },
+          "contrast_stretching_percentile": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.1,
+            "title": "Contrast Stretching Percentile",
+            "default": 99
+          }
+        },
+        "type": "object",
+        "required": ["type", "pixel_size"],
+        "title": "TwoDGaussianConfigContent"
+      },
+      "UserFull": {
+        "properties": {
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" },
+          "updated_at": { "type": "string", "format": "date-time", "title": "Updated At" },
+          "name": { "type": "string", "pattern": "^[一-龥a-zA-Z0-9]+$", "title": "Name" },
+          "id": { "type": "string", "title": "Id" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "role": { "$ref": "#/components/schemas/Role" }
+        },
+        "type": "object",
+        "required": ["created_at", "updated_at", "name", "id", "email", "role"],
+        "title": "UserFull"
+      },
+      "UserInfo": {
+        "properties": {
+          "name": { "type": "string", "pattern": "^[一-龥a-zA-Z0-9]+$", "title": "Name" },
+          "id": { "type": "string", "title": "Id" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "role": { "$ref": "#/components/schemas/Role" }
+        },
+        "type": "object",
+        "required": ["name", "id", "email", "role"],
+        "title": "UserInfo"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "OAuth2PasswordBearer": {
+        "type": "oauth2",
+        "flows": {
+          "password": { "scopes": { "users": "Manage users." }, "tokenUrl": "/api/auth/token" }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "auth",
+      "description": "Authorization. Such as login, logout.",
+      "externalDocs": { "description": "OAuth 2.0", "url": "https://oauth.net/2/" }
+    },
+    { "name": "configs", "description": "Manage configurations." },
+    { "name": "users", "description": "Manage user information." }
+  ]
+}
