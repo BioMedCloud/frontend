@@ -1,6 +1,6 @@
 # BioMedCloud frontend
 
-The website of BioMedCloud, a cloud computing platform for biomedical image analysis. It is built with React, [Umi](https://umijs.org/) and [Ant Design Pro](https://pro.ant.design/). See [BioMedCloud](https://github.com/yumoye/BioMedCloud) for an overview of all components.
+The website of BioMedCloud, a cloud computing platform for biomedical image analysis. It is built with React, [Umi](https://umijs.org/) and [Ant Design Pro](https://pro.ant.design/). See [BioMedCloud](https://github.com/BioMedCloud) for an overview of all components.
 
 ## Installation
 
@@ -74,7 +74,7 @@ location /api/ {
 }
 ```
 
-The Google and GitHub logins use cookies of this host, so their callbacks must also go through it. See the README of [`BioMedCloud-backend`](https://github.com/yumoye/BioMedCloud-backend).
+The Google and GitHub logins use cookies of this host, so their callbacks must also go through it. See the README of [`BioMedCloud-backend`](https://github.com/BioMedCloud/BioMedCloud-backend).
 
 Deploy matching versions of the backend and frontend together.
 
@@ -82,7 +82,7 @@ Deploy matching versions of the backend and frontend together.
 
 `/tasks/:id/visualization` shows `coordinates.csv` of a succeeded task in 2D or 3D. The code is in `src/pages/TaskVisualization`.
 
-The browser downloads the file from S3 with a presigned link, so the CORS configuration of the output bucket (`BUCKET` in the settings of [`BioMedCloud-backend`](https://github.com/yumoye/BioMedCloud-backend)) must allow `GET` from the origin of this site:
+The browser downloads the file from S3 with a presigned link, so the CORS configuration of the output bucket (`BUCKET` in the settings of [`BioMedCloud-backend`](https://github.com/BioMedCloud/BioMedCloud-backend)) must allow `GET` from the origin of this site:
 
 ```json
 {
