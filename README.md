@@ -2,51 +2,26 @@
 
 The website of BioMedCloud, a cloud computing platform for biomedical image analysis. It is built with React, [Umi](https://umijs.org/) and [Ant Design Pro](https://pro.ant.design/). See [BioMedCloud](https://github.com/BioMedCloud) for an overview of all components.
 
-## Installation
+## Setup
 
-Prerequisite: nvm (Node Version Manager) installed.
-
-Install required version of node (as specified in the `.nvmrc` file):
+Requires nvm.
 
 ```shell
-nvm install
-```
-
-Use required version of node:
-
-```shell
+nvm install   # install the Node version in .nvmrc
 nvm use
-```
-
-Install dependencies:
-
-```shell
 npm install
 ```
 
-## NPM Scripts
+## Run
 
-The following are some NPM scripts that are frequently used.
-
-### Run the project
-
-- Run the project with API mocking enabled:
-
-  ```shell
-  npm start
-  ```
-
-  The localizations shown for succeeded tasks are simulated, not experimental data. `npm run generate-mock-data` recreates `public/mock/coordinates.csv`.
-
-- Run the project with API mocking disabled, when the actual backend is running:
-
-  ```shell
-  npm run dev
-  ```
+| Command | Description |
+| --- | --- |
+| `npm start` | Run with a mock API. The localizations of succeeded tasks are simulated, not experimental data. `npm run generate-mock-data` recreates `public/mock/coordinates.csv`. |
+| `npm run dev` | Run against the real backend, which must be running. |
 
 ## Environment variables
 
-None of them is required.
+All are optional.
 
 | Variable | Default | Description |
 | --- | --- | --- |
