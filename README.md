@@ -61,7 +61,7 @@ The browser downloads the file from S3 with a presigned link, so the CORS config
 
 ```json
 {
-  "AllowedOrigins": ["https://cloud.nanorescloud.com", "http://localhost:8000"],
+  "AllowedOrigins": ["https://cloud.biomedcloud.com", "http://localhost:8000"],
   "AllowedMethods": ["GET"],
   "AllowedHeaders": ["*"],
   "ExposeHeaders": ["Content-Length"],
