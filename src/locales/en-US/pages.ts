@@ -207,7 +207,6 @@ export default {
   },
   grading: {
     title: 'Grading results',
-    notice: 'For research use only. Not for clinical diagnosis.',
     unreadable: '{count} images could not be read and have no result.',
     incomplete:
       'Some result files could not be loaded. The metrics or the number of unreadable images may be missing.',
@@ -265,7 +264,6 @@ export default {
   },
   segmentation: {
     title: 'Segmentation results',
-    notice: 'For research use only. Not for clinical diagnosis.',
     images: 'CT images',
     failed: 'Failed',
     meanDice: 'Mean Dice',

@@ -65,11 +65,6 @@ const Grading: React.FC<{ data: GradingResult }> = ({
 
   return (
     <Flex vertical gap={16}>
-      <Alert
-        type="info"
-        showIcon
-        message={intl.formatMessage({ id: MID('pages.grading.notice') })}
-      />
       {unreadable.status === 'done' && unreadable.data > 0 && (
         <Alert
           type="warning"

@@ -1,20 +1,7 @@
 import { MID } from '@/locales/check';
 import { PageContainer } from '@ant-design/pro-components';
 import { history, useIntl, useParams, useSearchParams } from '@umijs/max';
-import {
-  Alert,
-  Button,
-  Card,
-  Col,
-  Flex,
-  Image,
-  Result,
-  Row,
-  Spin,
-  Statistic,
-  Table,
-  Tag,
-} from 'antd';
+import { Button, Card, Col, Flex, Image, Result, Row, Spin, Statistic, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import React from 'react';
 import type { CaseResult } from './lib/results';
@@ -87,11 +74,6 @@ const Segmentation: React.FC<{ cases: CaseResult[]; previewUrl?: string }> = ({
 
   return (
     <Flex vertical gap={16}>
-      <Alert
-        type="info"
-        showIcon
-        message={intl.formatMessage({ id: MID('pages.segmentation.notice') })}
-      />
       <Card size="small">
         <Row gutter={[24, 12]}>
           <Col flex="1 1 140px">

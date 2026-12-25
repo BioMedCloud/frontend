@@ -162,7 +162,7 @@ export default {
     },
   },
   spleen_seg: {
-    name: 'TotalSegmentator (spleen CT)',
+    name: 'TotalSegmentator',
     params: {
       preview_cases: {
         name: 'Preview Cases',

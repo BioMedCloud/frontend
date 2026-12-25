@@ -203,7 +203,6 @@ export default {
   },
   grading: {
     title: '分级结果',
-    notice: '仅供研究使用，不用于临床诊断。',
     unreadable: '有 {count} 张图像无法读取，没有结果。',
     incomplete: '部分结果文件加载失败，指标或无法读取的图像数量可能没有显示。',
     retry: '重试',
@@ -260,7 +259,6 @@ export default {
   },
   segmentation: {
     title: '分割结果',
-    notice: '仅供研究使用，不用于临床诊断。',
     images: 'CT 图像',
     failed: '失败',
     meanDice: '平均 Dice',

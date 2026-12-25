@@ -153,7 +153,7 @@ export default {
     },
   },
   spleen_seg: {
-    name: 'TotalSegmentator（脾脏 CT）',
+    name: 'TotalSegmentator',
     params: {
       preview_cases: {
         name: '预览数量',
