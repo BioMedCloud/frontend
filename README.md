@@ -26,7 +26,7 @@ All are optional.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `API_PROXY_TARGET` | `http://localhost:8090` | Backend that `/api/` is forwarded to by `npm run dev`, `npm start` and `npm run preview`. |
-| `PORT` | | Port used by `npm run start:zeabur`. |
+| `PORT` |  | Port used by `npm run start:zeabur`. |
 | `TEST_USER_PASSWORD` | `mock-password` | Password accepted by the mock API and used by the end-to-end tests. |
 
 ## Deployment
@@ -69,11 +69,24 @@ The browser downloads the file from S3 with a presigned link, so the CORS config
 }
 ```
 
-Run its unit tests:
+Run the unit tests:
 
 ```shell
-npx jest --config jsdom.jest.config.ts src/pages/TaskVisualization
+npx jest --config jsdom.jest.config.ts src
 ```
+
+## Grading results
+
+`/tasks/:id/grading` shows the result of an algorithm that gives each image one class, such as ResNet-50. The code is in `src/pages/TaskGrading`. It reads these files of the output:
+
+| File | Content |
+| --- | --- |
+| `predictions.csv` | Class and probabilities of each image. Required. |
+| `metrics.json` | Metrics and confusion matrix. Only written if the input has labels. |
+| `gradcam.png` | Heat maps of a sample of the images on one sheet. The page cuts the sheet into its pictures and assigns them to the images with the sampling rule of the algorithm, so change `lib/heatmaps.ts` if `save_gradcam` changes. |
+| `unreadable_images.csv` | Images without a result. Only written if there are any. |
+
+It needs the same CORS configuration as the localization viewer. To use the page for another algorithm, set `resultPage` to `grading` in `src/pages/algorithms.json`.
 
 ## License
 

@@ -6,6 +6,7 @@ export default {
   logout: '退出登录',
   task: '任务',
   visualization: '定位结果可视化',
+  grading: '分级结果',
   file: '文件',
   config: '配置',
   account: '账户',

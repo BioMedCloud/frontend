@@ -1,6 +1,5 @@
 export default {
-  'layouts.userLayout.title':
-    'Cloud Computing Platform for Biomedical Image Analysis',
+  'layouts.userLayout.title': 'Cloud Computing Platform for Biomedical Image Analysis',
   login: {
     tab: 'Login',
     success: 'Login successful!',
@@ -192,11 +191,72 @@ export default {
     },
     error: {
       title: 'The result cannot be shown',
-      network: 'The result file could not be downloaded. Check your network and try again. If it keeps failing, the storage service may not allow access from this site.',
-      missing: 'The result file was not found, or its link has expired. Tasks run before coordinates.csv was introduced do not have this file.',
+      network:
+        'The result file could not be downloaded. Check your network and try again. If it keeps failing, the storage service may not allow access from this site.',
+      missing:
+        'The result file was not found, or its link has expired. Tasks run before coordinates.csv was introduced do not have this file.',
       format: 'The format of coordinates.csv is not supported.',
       empty: 'No localizations were found in the result file.',
-      webgl: 'This browser does not support WebGL 2. Update the browser or turn on hardware acceleration.',
+      webgl:
+        'This browser does not support WebGL 2. Update the browser or turn on hardware acceleration.',
+      unknown: 'Something went wrong. Please try again.',
+    },
+  },
+  grading: {
+    title: 'Grading results',
+    notice: 'For research use only. Not for clinical diagnosis.',
+    unreadable: '{count} images could not be read and have no result.',
+    incomplete:
+      'Some result files could not be loaded. The metrics or the number of unreadable images may be missing.',
+    retry: 'Try again',
+    images: 'Images',
+    image: 'Image',
+    count: '{count} images',
+    search: 'Search image names',
+    heatmapOnly: 'With heat map only',
+    hasHeatmap: 'Has a heat map',
+    predicted: 'Predicted',
+    actual: 'Labelled',
+    predictedClass: 'Predicted grade',
+    actualClass: 'Labelled grade',
+    probability: 'Probability',
+    match: 'Match',
+    correct: 'Same as the label',
+    incorrect: 'Different from the label',
+    processedImage: 'Processed image',
+    heatmap: 'Grad-CAM heat map',
+    lowInfluence: 'Low influence',
+    highInfluence: 'High influence',
+    noHeatmap:
+      'This image has no heat map of its own. The algorithm draws heat maps only for a sample of the images. To get more, raise "Grad-CAM Samples" in the configuration (up to 64).',
+    heatmapsOff: 'This task has no heat maps.',
+    heatmapsFailed: 'The heat maps could not be loaded.',
+    distribution: 'Grade distribution',
+    confusion: 'Confusion matrix',
+    confusionHint: 'Color: share of each labelled grade',
+    class: {
+      noDr: 'No DR',
+      mild: 'Mild NPDR',
+      moderate: 'Moderate NPDR',
+      severe: 'Severe NPDR',
+      proliferative: 'PDR',
+    },
+    summary: {
+      images: 'Images graded',
+      heatmaps: '{count} with heat map',
+      kappa: 'Quadratic weighted kappa',
+      accuracy: 'Accuracy',
+      auc: 'Macro AUC',
+      sensitivity: 'Sensitivity, grade ≥ 2',
+      specificity: 'Specificity, grade ≥ 2',
+    },
+    error: {
+      title: 'The result cannot be shown',
+      network:
+        'The result file could not be downloaded. Check your network and try again. If it keeps failing, the storage service may not allow access from this site.',
+      missing: 'The result file was not found, or its link has expired.',
+      format: 'The format of predictions.csv is not supported.',
+      empty: 'No images were found in the result file.',
       unknown: 'Something went wrong. Please try again.',
     },
   },

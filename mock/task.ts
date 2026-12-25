@@ -109,6 +109,30 @@ const tasks = [
     type: '2D',
     progress: 100,
   },
+  {
+    id: '10',
+    name: 'Task 10',
+    description: 'Simulated grades with labels',
+    created_at: new Date('2023-10-05T16:37:52Z'),
+    updated_at: new Date('2023-10-06T17:45:32Z'),
+    input_file_id: '5',
+    config_id: '2',
+    state: 'SUCCEEDED',
+    type: 'resnet50',
+    progress: 100,
+  },
+  {
+    id: '11',
+    name: 'Task 11',
+    description: 'Simulated grades without labels',
+    created_at: new Date('2023-10-05T16:37:52Z'),
+    updated_at: new Date('2023-10-06T17:45:32Z'),
+    input_file_id: '5',
+    config_id: '2',
+    state: 'SUCCEEDED',
+    type: 'resnet50',
+    progress: 100,
+  },
 ];
 
 /** Simulated localizations along curved filaments, in the format of the 2D Gaussian algorithm. */

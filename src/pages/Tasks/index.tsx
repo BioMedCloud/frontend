@@ -83,8 +83,14 @@ const handleDownloadFile = async (id: string, filePath: string) => {
 const getResultFile = (type: API.AlgorithmType) =>
   algorithms.find(({ id }) => id === type)?.resultFile;
 
-const openVisualization = ({ id, name }: API.TaskItem) => {
-  const path = `/tasks/${encodeURIComponent(id)}/visualization?name=${encodeURIComponent(name)}`;
+// The page under `/tasks/:id/` that shows the result. Without one, a table can only be downloaded.
+const getResultPage = (type: API.AlgorithmType) => {
+  const algorithm = algorithms.find(({ id }) => id === type);
+  return algorithm?.resultPage ?? (algorithm?.resultFile ? undefined : 'visualization');
+};
+
+const openResultPage = ({ id, name }: API.TaskItem, page: string) => {
+  const path = `/tasks/${encodeURIComponent(id)}/${page}?name=${encodeURIComponent(name)}`;
   window.open(history.createHref(path), '_blank', 'noopener,noreferrer');
 };
 
@@ -95,6 +101,7 @@ function taskToActions(
 ) {
   const { state, id, type } = task;
   const resultFile = getResultFile(type);
+  const resultPage = getResultPage(type);
   const stateToActions = (taskState: API.TaskState): React.ReactNode[] => {
     switch (taskState) {
       case 'CREATED':
@@ -152,16 +159,16 @@ function taskToActions(
               <DownloadOutlined />
             </Dropdown>
           </Tooltip>,
-          ...(resultFile
-            ? []
-            : [
+          ...(resultPage
+            ? [
                 <Tooltip
                   title={<FormattedMessage id={MID('pages.visualization.open')} />}
                   key="visualize"
                 >
-                  <EyeOutlined onClick={() => openVisualization(task)} />
+                  <EyeOutlined onClick={() => openResultPage(task, resultPage)} />
                 </Tooltip>,
-              ]),
+              ]
+            : []),
         ];
       }
 
