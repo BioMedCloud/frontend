@@ -1,14 +1,12 @@
-import React from 'react';
 import PasswordCheck from '@/components/PasswordCheck';
 import { MID } from '@/locales/check';
 import { login } from '@/services/login';
 import { getSafeRedirect } from '@/utils/redirect';
-import { GithubOutlined, GoogleOutlined } from '@ant-design/icons';
-import { Divider, Space } from 'antd';
 import { MailOutlined } from '@ant-design/icons';
 import { ProFormCheckbox, ProFormText } from '@ant-design/pro-components';
 import { FormattedMessage, Link, history, useIntl, useModel } from '@umijs/max';
-import { Tabs, message } from 'antd';
+import { Divider, Space, Tabs, message } from 'antd';
+import React from 'react';
 import { flushSync } from 'react-dom';
 import { AuthPage } from '../components/AuthPage';
 
@@ -16,7 +14,6 @@ type LoginFields = {
   email: string;
   password: string;
 };
-
 
 const Login: React.FC = () => {
   const intl = useIntl();
@@ -55,8 +52,7 @@ const Login: React.FC = () => {
       await fetchUserInfo();
       const urlParams = new URL(window.location.href).searchParams;
       history.push(getSafeRedirect(urlParams.get('redirect')));
-    } catch (error: any) {
-    }
+    } catch (error: any) {}
   };
 
   return (
@@ -80,7 +76,7 @@ const Login: React.FC = () => {
           <Space size="large" style={{ display: 'flex', justifyContent: 'center' }}>
             {/* Google Login */}
             <img
-              src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+              src="/icons/auth/google.svg"
               alt="Sign in with Google"
               referrerPolicy="no-referrer"
               style={{
@@ -99,7 +95,7 @@ const Login: React.FC = () => {
 
             {/* GitHub Login */}
             <img
-              src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg"
+              src="/icons/auth/github.svg"
               alt="Sign in with GitHub"
               referrerPolicy="no-referrer"
               style={{
@@ -118,7 +114,6 @@ const Login: React.FC = () => {
           </Space>
         </div>
       }
-
       actionLinks={
         <Link to="/user/register">
           {intl.formatMessage({
@@ -158,7 +153,10 @@ const Login: React.FC = () => {
           {
             required: true,
             message: (
-              <FormattedMessage id={MID('common.email.required')} defaultMessage="Please enter email!" />
+              <FormattedMessage
+                id={MID('common.email.required')}
+                defaultMessage="Please enter email!"
+              />
             ),
           },
           {
