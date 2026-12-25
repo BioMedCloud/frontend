@@ -17,6 +17,8 @@ const errorMessages: CompleteErrorMessageLocales = {
   invalid_task_type: 'Invalid task type',
   task_already_started: 'Task already started',
   task_not_started: 'Task not started',
+  compute_not_allowed:
+    'Your account is not approved to upload files or start tasks. Please contact the administrator.',
 };
 
 export default errorMessages;

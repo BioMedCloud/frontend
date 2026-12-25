@@ -113,7 +113,8 @@ declare namespace API {
     | 'config_task_incompatible'
     | 'invalid_task_type'
     | 'task_already_started'
-    | 'task_not_started';
+    | 'task_not_started'
+    | 'compute_not_allowed';
 
   type ErrorShowType = 'silent' | 'warn' | 'error' | 'notification' | 'redirect';
 

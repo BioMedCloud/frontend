@@ -107,6 +107,17 @@ const Files: React.FC = () => {
     return fetch(url, { ...init, headers, credentials: 'include' });
   };
 
+  // Business errors are JSON with the ID of a localized message, other errors are shown as they are.
+  const toUploadError = (text: string) => {
+    try {
+      const { id } = JSON.parse(text);
+      if (typeof id === 'string') return new Error(intl.formatMessage({ id: `error.${id}` }));
+    } catch {
+      // not JSON
+    }
+    return new Error(text);
+  };
+
   const detectCloudDrive = (url?: string): API.Drive | undefined => {
     const value = (url || '').trim();
 
@@ -215,7 +226,7 @@ const Files: React.FC = () => {
         });
         if (!initResp.ok) throw new Error(await initResp.text());
       } else {
-        throw new Error(txt);
+        throw toUploadError(txt);
       }
     }
 
@@ -224,12 +235,18 @@ const Files: React.FC = () => {
     const totalParts = Math.ceil(file.size / PART_SIZE) || 1;
     const partNumbers = Array.from({ length: totalParts }, (_, i) => i + 1);
 
-    const preResp = await apiFetch('/api/datasets/multipart/presign', {
-      method: 'POST',
-      body: JSON.stringify({ key, upload_id, part_numbers: partNumbers }),
-    });
-    if (!preResp.ok) throw new Error(await preResp.text());
-    const { urls } = await preResp.json();
+    // Each URL is requested right before it is used, because URLs can expire during a long upload.
+    const getPartUrl = async (partNumber: number): Promise<string> => {
+      const resp = await apiFetch('/api/datasets/multipart/presign', {
+        method: 'POST',
+        body: JSON.stringify({ key, upload_id, part_numbers: [partNumber] }),
+      });
+      if (!resp.ok) throw new Error(await resp.text());
+      const { urls } = await resp.json();
+      const url = urls[String(partNumber)];
+      if (!url) throw new Error(`Missing presigned url for part ${partNumber}`);
+      return url;
+    };
 
     const uploadedParts: MultipartPart[] = [];
     const perPartLoaded = new Map<number, number>();
@@ -254,11 +271,8 @@ const Files: React.FC = () => {
         const end = Math.min(start + PART_SIZE, file.size);
         const blob = file.slice(start, end);
 
-        const url = urls[String(partNumber)] ?? urls[partNumber];
-        if (!url) throw new Error(`Missing presigned url for part ${partNumber}`);
-
         const { etag } = await xhrPutWithProgress(
-          url,
+          await getPartUrl(partNumber),
           blob,
           (loaded) => {
             perPartLoaded.set(partNumber, loaded);

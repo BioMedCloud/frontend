@@ -17,6 +17,7 @@ const errorMessages: CompleteErrorMessageLocales = {
   invalid_task_type: '任务类型无效',
   task_already_started: '任务已经启动',
   task_not_started: '任务还未启动',
+  compute_not_allowed: '您的账号还没有获准上传文件或启动任务，请联系管理员。',
 };
 
 export default errorMessages;
