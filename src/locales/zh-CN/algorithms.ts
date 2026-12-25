@@ -152,4 +152,13 @@ export default {
       },
     },
   },
+  spleen_seg: {
+    name: 'TotalSegmentator（脾脏 CT）',
+    params: {
+      preview_cases: {
+        name: '预览数量',
+        description: '预览图中显示的 CT 数量，不影响分割结果。',
+      },
+    },
+  },
 };

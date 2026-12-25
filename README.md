@@ -88,6 +88,10 @@ npx jest --config jsdom.jest.config.ts src
 
 It needs the same CORS configuration as the localization viewer. To use the page for another algorithm, set `resultPage` to `grading` in `src/pages/algorithms.json`.
 
+## Segmentation results
+
+`/tasks/:id/segmentation` shows the result of an algorithm that outlines an organ in CT images, such as `spleen_seg`. The code is in `src/pages/TaskSegmentation`. It reads `segmentation_results.csv`, which is required, and `preview_image.png`. The masks are in `output.zip`.
+
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE). It contains code of Ant Design Pro, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

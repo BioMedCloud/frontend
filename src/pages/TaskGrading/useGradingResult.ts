@@ -20,13 +20,13 @@ export type LoadState =
   | { status: 'done'; data: GradingResult }
   | { status: 'error'; code: LoadErrorCode | API.ErrorMessageId; detail: string };
 
-class LoadError extends Error {
+export class LoadError extends Error {
   constructor(public code: LoadErrorCode | API.ErrorMessageId, detail: string) {
     super(detail);
   }
 }
 
-const download = async (id: string, fileName: string, signal: AbortSignal): Promise<Response> => {
+export const download = async (id: string, fileName: string, signal: AbortSignal): Promise<Response> => {
   let url: string | undefined;
   try {
     // the link is valid for a short time, so it's requested for every attempt
@@ -52,7 +52,7 @@ const download = async (id: string, fileName: string, signal: AbortSignal): Prom
   return response;
 };
 
-const loadOptional = async <T>(load: () => Promise<T>): Promise<Optional<T>> => {
+export const loadOptional = async <T>(load: () => Promise<T>): Promise<Optional<T>> => {
   try {
     return { status: 'done', data: await load() };
   } catch (e) {

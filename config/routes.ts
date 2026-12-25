@@ -65,6 +65,13 @@ export default [
     component: './TaskGrading',
   },
   {
+    path: '/tasks/:id/segmentation',
+    name: 'segmentation',
+    hideInMenu: true,
+    parentKeys: ['/tasks'],
+    component: './TaskSegmentation',
+  },
+  {
     path: '/files',
     name: 'file',
     icon: 'FolderOpenOutlined',

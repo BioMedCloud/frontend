@@ -7,6 +7,7 @@ export default {
   task: 'Tasks',
   visualization: 'Localization viewer',
   grading: 'Grading results',
+  segmentation: 'Segmentation results',
   file: 'Files',
   config: 'Configurations',
   account: 'Account',

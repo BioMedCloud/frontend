@@ -160,4 +160,14 @@ export default {
       },
     },
   },
+  spleen_seg: {
+    name: 'TotalSegmentator (spleen CT)',
+    params: {
+      preview_cases: {
+        name: 'Preview Cases',
+        description:
+          'Number of CT images shown in the preview picture. It does not change the segmentation.',
+      },
+    },
+  },
 };

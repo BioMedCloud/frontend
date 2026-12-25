@@ -261,5 +261,20 @@
         "max": 64
       }
     ]
+  },
+  {
+    "id": "spleen_seg",
+    "resultFile": "segmentation_results.csv",
+    "resultPage": "segmentation",
+    "params": [
+      {
+        "id": "preview_cases",
+        "required": false,
+        "type": "int",
+        "default": 12,
+        "min": 1,
+        "max": 50
+      }
+    ]
   }
 ]
