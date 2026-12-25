@@ -98,8 +98,13 @@ export function AuthPage({
             minWidth: 280,
             maxWidth: '75vw',
           }}
-          logo={<img alt="logo" src="/logo.png" />}
-          title="BioMedCloud"
+          title={
+            <img
+              alt="BioMedCloud"
+              src="/logo-horizontal.svg"
+              style={{ width: 280, maxWidth: '100%', verticalAlign: 'top' }}
+            />
+          }
           subTitle={intl.formatMessage({ id: MID('pages.layouts.userLayout.title') })}
           actions={
             (afterSubmit || actionLinks) && (

@@ -19,10 +19,6 @@
           background-size: 100% auto;
         }
 
-        .loading-title {
-          font-size: 1.1rem;
-        }
-
         .page-loading-warp {
           display: flex;
           align-items: center;
@@ -174,7 +170,7 @@
         height: 100%;
         min-height: 362px;
       ">
-        <img src="../logo.png" alt="logo" width="256" />
+        <img src="/logo-horizontal.svg" alt="BioMedCloud" width="320" />
         <div class="page-loading-warp">
           <div class="ant-spin ant-spin-lg ant-spin-spinning">
             <span class="ant-spin-dot ant-spin-dot-spin">
@@ -184,9 +180,6 @@
               <i class="ant-spin-dot-item"></i>
             </span>
           </div>
-        </div>
-        <div class="loading-title">
-          BioMedCloud
         </div>
       </div>
     `;

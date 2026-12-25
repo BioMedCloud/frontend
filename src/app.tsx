@@ -1,13 +1,12 @@
 import { AvatarDropdown, AvatarName, Footer, Question, SelectLang } from '@/components';
-import { completeOauthLogin } from '@/services/login';
 import { me } from '@/services/backend/users';
-import { message } from 'antd';
-import { getIntl, getLocale } from '@umijs/max';
+import { completeOauthLogin } from '@/services/login';
 import { ApiOutlined } from '@ant-design/icons';
 import type { Settings as LayoutSettings } from '@ant-design/pro-components';
 import { SettingDrawer } from '@ant-design/pro-components';
 import type { RunTimeLayoutConfig } from '@umijs/max';
-import { Link, history } from '@umijs/max';
+import { Link, getIntl, getLocale, history } from '@umijs/max';
+import { message } from 'antd';
 import defaultSettings from '../config/defaultSettings';
 import ForbiddenPage from './pages/403';
 import { requestConfig } from './requestConfig';
@@ -44,7 +43,7 @@ export async function getInitialState(): Promise<{
   };
 
   const { location } = history;
-  
+
   if (oauthResult) {
     const isLoggedIn = oauthResult === 'success' && (await completeOauthLogin());
     const currentUser = isLoggedIn ? await fetchUserInfo() : undefined;
@@ -74,7 +73,7 @@ export async function getInitialState(): Promise<{
       settings: defaultSettings as Partial<LayoutSettings>,
     };
   }
-  
+
   if (!pathsNotRequiringLogin.includes(location.pathname)) {
     const currentUser = await fetchUserInfo();
     return {
@@ -83,7 +82,7 @@ export async function getInitialState(): Promise<{
       settings: defaultSettings as Partial<LayoutSettings>,
     };
   }
-  
+
   return {
     fetchUserInfo,
     settings: defaultSettings as Partial<LayoutSettings>,
@@ -141,6 +140,19 @@ export const layout: RunTimeLayoutConfig = ({ initialState, setInitialState }) =
         ]
       : [],
     menuHeaderRender: undefined,
+    // The logo image already contains the name, so it replaces both the logo and the title
+    headerTitleRender: () => (
+      <a>
+        <img
+          src={
+            initialState?.settings?.navTheme === 'realDark'
+              ? '/logo-horizontal-dark.svg'
+              : '/logo-horizontal.svg'
+          }
+          alt="BioMedCloud"
+        />
+      </a>
+    ),
     unAccessible: <ForbiddenPage />,
     childrenRender: (children) => {
       return (
