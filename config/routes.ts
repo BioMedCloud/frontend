@@ -58,6 +58,13 @@ export default [
     component: './TaskVisualization',
   },
   {
+    path: '/tasks/:id/grading',
+    name: 'grading',
+    hideInMenu: true,
+    parentKeys: ['/tasks'],
+    component: './TaskGrading',
+  },
+  {
     path: '/files',
     name: 'file',
     icon: 'FolderOpenOutlined',

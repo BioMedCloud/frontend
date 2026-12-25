@@ -242,6 +242,7 @@
   {
     "id": "resnet50",
     "resultFile": "predictions.csv",
+    "resultPage": "grading",
     "params": [
       {
         "id": "batch_size",

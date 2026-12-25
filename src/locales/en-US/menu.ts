@@ -6,6 +6,7 @@ export default {
   logout: 'Logout',
   task: 'Tasks',
   visualization: 'Localization viewer',
+  grading: 'Grading results',
   file: 'Files',
   config: 'Configurations',
   account: 'Account',
