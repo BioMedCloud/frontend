@@ -61,7 +61,7 @@ const ImageTable: React.FC<Props> = ({ predictions, labels, heatmapRows, selecte
       key: 'predicted',
       title: intl.formatMessage({ id: MID('pages.grading.predictedClass') }),
       dataIndex: 'predicted',
-      width: 160,
+      width: 140,
       sorter: (a, b) => a.predicted - b.predicted,
       filters: classFilters,
       onFilter: (value, { predicted }) => predicted === value,
@@ -70,7 +70,7 @@ const ImageTable: React.FC<Props> = ({ predictions, labels, heatmapRows, selecte
     {
       key: 'confidence',
       title: intl.formatMessage({ id: MID('pages.grading.probability') }),
-      width: 170,
+      width: 116,
       sorter: (a, b) => getConfidence(a) - getConfidence(b),
       render: (_, image) => (
         <Flex align="center" gap={8}>
@@ -91,7 +91,7 @@ const ImageTable: React.FC<Props> = ({ predictions, labels, heatmapRows, selecte
             key: 'actual',
             title: intl.formatMessage({ id: MID('pages.grading.actualClass') }),
             dataIndex: 'actual',
-            width: 160,
+            width: 140,
             sorter: (a: ImageResult, b: ImageResult) => a.actual! - b.actual!,
             filters: classFilters,
             onFilter: (value: unknown, { actual }: ImageResult) => actual === value,
@@ -100,7 +100,7 @@ const ImageTable: React.FC<Props> = ({ predictions, labels, heatmapRows, selecte
           {
             key: 'match',
             title: intl.formatMessage({ id: MID('pages.grading.match') }),
-            width: 92,
+            width: 74,
             align: 'center' as const,
             filters: [
               { text: correct, value: true },
@@ -159,7 +159,7 @@ const ImageTable: React.FC<Props> = ({ predictions, labels, heatmapRows, selecte
         rowKey="index"
         columns={columns}
         dataSource={data}
-        scroll={{ x: isLabelled ? 760 : 520 }}
+        scroll={{ x: isLabelled ? 590 : 420 }}
         pagination={{
           defaultPageSize: 10,
           showSizeChanger: true,

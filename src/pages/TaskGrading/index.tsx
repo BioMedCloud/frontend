@@ -93,7 +93,7 @@ const Grading: React.FC<{ data: GradingResult }> = ({
         metrics={metrics.status === 'done' ? metrics.data : undefined}
       />
       <Row gutter={[16, 16]}>
-        <Col xs={24} xl={15}>
+        <Col xs={24} xl={16} xxl={15}>
           <ImageTable
             predictions={predictions}
             labels={labels}
@@ -102,7 +102,7 @@ const Grading: React.FC<{ data: GradingResult }> = ({
             onSelect={setSelected}
           />
         </Col>
-        <Col xs={24} xl={9}>
+        <Col xs={24} xl={8} xxl={9}>
           <ImageDetail image={images[selected]} labels={labels} heatmaps={heatmaps} />
         </Col>
       </Row>
