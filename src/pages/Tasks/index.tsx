@@ -25,6 +25,7 @@ import { FormattedMessage, history, useIntl } from '@umijs/max';
 import { Button, Card, Dropdown, List, Popconfirm, Progress, Tooltip, message } from 'antd';
 import pluralize from 'pluralize';
 import React, { useRef, useState } from 'react';
+import algorithms from '../algorithms.json';
 import { staticCheckUnreachable } from '../utils';
 import TaskForm from './components/ModalForm';
 
@@ -78,6 +79,10 @@ const handleDownloadFile = async (id: string, filePath: string) => {
   downloadByUrl(response.url, filename);
 };
 
+// Set for algorithms whose result is a table instead of localizations.
+const getResultFile = (type: API.AlgorithmType) =>
+  algorithms.find(({ id }) => id === type)?.resultFile;
+
 const openVisualization = ({ id, name }: API.TaskItem) => {
   const path = `/tasks/${encodeURIComponent(id)}/visualization?name=${encodeURIComponent(name)}`;
   window.open(history.createHref(path), '_blank', 'noopener,noreferrer');
@@ -88,7 +93,8 @@ function taskToActions(
   onStart: (id: string) => Promise<void>,
   onDelete: (id: string) => Promise<void>,
 ) {
-  const { state, id } = task;
+  const { state, id, type } = task;
+  const resultFile = getResultFile(type);
   const stateToActions = (taskState: API.TaskState): React.ReactNode[] => {
     switch (taskState) {
       case 'CREATED':
@@ -128,6 +134,15 @@ function taskToActions(
               label: 'Download Preview Image',
               onClick: async () => handleDownloadFile(id, 'preview_image.tiff'),
             },
+            ...(resultFile
+              ? [
+                  {
+                    key: 'result',
+                    label: 'Download Result CSV',
+                    onClick: async () => handleDownloadFile(id, resultFile),
+                  },
+                ]
+              : []),
           ],
         };
 
@@ -137,9 +152,16 @@ function taskToActions(
               <DownloadOutlined />
             </Dropdown>
           </Tooltip>,
-          <Tooltip title={<FormattedMessage id={MID('pages.visualization.open')} />} key="visualize">
-            <EyeOutlined onClick={() => openVisualization(task)} />
-          </Tooltip>,
+          ...(resultFile
+            ? []
+            : [
+                <Tooltip
+                  title={<FormattedMessage id={MID('pages.visualization.open')} />}
+                  key="visualize"
+                >
+                  <EyeOutlined onClick={() => openVisualization(task)} />
+                </Tooltip>,
+              ]),
         ];
       }
 

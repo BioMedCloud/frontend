@@ -147,4 +147,17 @@ export default {
       },
     },
   },
+  resnet50: {
+    name: 'ResNet-50',
+    params: {
+      batch_size: {
+        name: 'Batch Size',
+        description: 'Images per batch. Lower it if the GPU runs out of memory.',
+      },
+      gradcam_samples: {
+        name: 'Grad-CAM Samples',
+        description: 'Number of images rendered with Grad-CAM heat maps (0 = off).',
+      },
+    },
+  },
 };

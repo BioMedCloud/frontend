@@ -139,4 +139,17 @@ export default {
       },
     },
   },
+  resnet50: {
+    name: 'ResNet-50',
+    params: {
+      batch_size: {
+        name: '批大小',
+        description: '每批图像数量。显存不足时请调小。',
+      },
+      gradcam_samples: {
+        name: '热力图数量',
+        description: '生成 Grad-CAM 热力图的图像数量，0 表示不生成。',
+      },
+    },
+  },
 };
