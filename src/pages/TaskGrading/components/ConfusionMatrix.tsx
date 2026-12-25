@@ -5,7 +5,7 @@ import React from 'react';
 import { formatPercent } from '../lib/format';
 
 const CELL: React.CSSProperties = { padding: '9px 6px', textAlign: 'center', borderRadius: 2 };
-const HEADER: React.CSSProperties = { padding: 6, fontWeight: 'normal', fontSize: 12 };
+const HEADER: React.CSSProperties = { padding: '6px 2px', fontWeight: 'normal', fontSize: 12 };
 
 /** Rows are the labels and columns the predictions. Colors show the share of a row. */
 const ConfusionMatrix: React.FC<{ matrix: number[][]; labels: string[] }> = ({
@@ -33,7 +33,7 @@ const ConfusionMatrix: React.FC<{ matrix: number[][]; labels: string[] }> = ({
       <table
         style={{
           width: '100%',
-          minWidth: 600,
+          minWidth: 420,
           tableLayout: 'fixed',
           borderCollapse: 'separate',
           borderSpacing: 2,
@@ -42,7 +42,7 @@ const ConfusionMatrix: React.FC<{ matrix: number[][]; labels: string[] }> = ({
       >
         <thead>
           <tr>
-            <th style={{ ...HEADER, textAlign: 'left', width: 148 }}>
+            <th style={{ ...HEADER, textAlign: 'left', width: 122 }}>
               {names.actual} \ {names.predicted}
             </th>
             {labels.map((label) => (
