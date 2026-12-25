@@ -18,16 +18,16 @@ export default {
     name: '二维高斯',
     params: {
       pixel_size: {
-        name: 'pixel_size',
-        description: 'pixel_size',
+        name: '像素大小',
+        description: '相机的一个像素在样品上的实际大小，单位是微米。例如 120 nm 填 0.12。',
         unit: '微米',
       },
       psf_sigma: {
         name: '点扩散函数 sigma',
         description: '使用高斯函数模拟的点扩散函数宽度',
-        unit: '微米',
+        unit: '像素',
       },
-      subregion_size: { name: '子区域大小', description: '子区域裁剪的大小', unit: '像素' },
+      subregion_size: { name: '子区域大小', description: '子区域裁剪的大小，奇数', unit: '像素' },
       intensity_threshold: {
         name: '强度阈值',
         description: '用于子区域裁剪的强度阈值，仅超过该值的强度才会被视为发射体',

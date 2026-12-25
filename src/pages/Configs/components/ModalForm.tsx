@@ -40,6 +40,8 @@ type Parameter = {
   type: 'float' | 'int' | 'boolean';
   min?: number;
   max?: number;
+  // The value must be an odd number.
+  odd?: boolean;
 };
 
 export const TypeToParamColumns = (
@@ -133,7 +135,20 @@ const paramToFormField =
             // use en dash for range
             ` ${param.min}\u2013${param.max}`
           }
-          rules={param.required ? [{ required: true, message: `Required` }] : undefined}
+          rules={[
+            ...(param.required ? [{ required: true, message: `Required` }] : []),
+            ...(param.odd
+              ? [
+                  {
+                    validator: async (_: unknown, value?: number | null) => {
+                      if (typeof value === 'number' && value % 2 === 0) {
+                        throw new Error(intl.formatMessage({ id: MID('pages.configs.form.odd') }));
+                      }
+                    },
+                  },
+                ]
+              : []),
+          ]}
         />
       );
     }

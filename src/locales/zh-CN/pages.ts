@@ -64,6 +64,7 @@ export default {
       requiredParameters: '必填参数',
       optionalParameters: '选填参数',
       range: '范围',
+      odd: '请填奇数，例如 11。',
     },
     fields: {
       name: {
@@ -131,6 +132,7 @@ export default {
   },
   tasks: {
     itemName: '任务',
+    failedHint: '任务没有生成结果。请检查参数的单位和数值，以及输入文件的格式，然后新建任务。',
     fields: {
       name: {
         name: '任务名',

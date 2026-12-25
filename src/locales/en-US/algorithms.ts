@@ -18,18 +18,19 @@ export default {
     name: '2D Gaussian',
     params: {
       pixel_size: {
-        name: 'pixel_size',
-        description: 'pixel size',
+        name: 'Pixel size',
+        description:
+          'Size of one camera pixel in the sample, in micrometers. For example, 0.12 for 120 nm.',
         unit: 'µm',
       },
       psf_sigma: {
         name: 'Point spread function sigma',
         description: 'The width of point spread function modeled with Gaussian function',
-        unit: 'µm',
+        unit: 'pixel',
       },
       subregion_size: {
         name: 'Subregion size',
-        description: 'Size for subregion cropping',
+        description: 'Size for subregion cropping, an odd number',
         unit: 'pixel',
       },
       intensity_threshold: {

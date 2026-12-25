@@ -506,6 +506,13 @@ const Tasks: React.FC = () => {
                         overflow: 'hidden',
                       }}
                     >
+                      {task.state === 'FAILED' ? (
+                        <span style={{ color: '#ff4d4f' }}>
+                          {(task as any).message ||
+                            intl.formatMessage({ id: MID('pages.tasks.failedHint') })}
+                        </span>
+                      ) : null}
+                      {task.state === 'FAILED' && task.description ? <br /> : null}
                       {task.description || <span style={{ visibility: 'hidden' }}>empty</span>}
                     </div>
                   }

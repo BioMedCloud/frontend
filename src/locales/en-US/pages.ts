@@ -65,6 +65,7 @@ export default {
       requiredParameters: 'Required Parameters',
       optionalParameters: 'Optional Parameters',
       range: 'Range',
+      odd: 'Enter an odd number, for example 11.',
     },
     fields: {
       name: {
@@ -132,6 +133,8 @@ export default {
   },
   tasks: {
     itemName: 'task',
+    failedHint:
+      'The task stopped before it produced results. Check the units and values of the settings and the format of the input file, then create a new task.',
     fields: {
       name: {
         name: 'Name',
